@@ -7,7 +7,7 @@ import { pressCard, sortedPress } from "./press.js";
 
 export const fallback = {
   name: "Lor’Autisme", logo: "assets/images/logo.webp",
-  description: "Soutenir les enfants autistes et leurs familles à Metz et dans sa métropole.",
+  description: "Soutenir les enfants autistes et leurs familles.",
   tagline: "Parce que personne ne devrait être seul face à l'autisme", contact: {}, socials: [], links: {}, legal: {}
 };
 
@@ -94,38 +94,46 @@ function dataSection(name, transform, render, empty, className) {
   return panel;
 }
 
+function homePanel(title, tone, content, ...actions) {
+  return h("details", { class: "home-panel " + tone },
+    h("summary", {}, h("h2", {}, title)),
+    h("div", { class: "home-panel-content stack" }, content,
+      actions.length > 0 && h("div", { class: "cluster" }, actions)));
+}
+
 export function homepage(main, config) {
   main.append(h("section", { class: "hero" }, h("div", { class: "wrap hero-inner" },
     h("div", { class: "hero-copy stack" },
-      h("p", { class: "kicker" }, config.name + " · Metz et sa métropole"),
       h("h1", {}, config.tagline === fallback.tagline
         ? ["Parce que personne ne devrait être seul ", h("em", {}, "face à l'autisme")] : config.tagline),
-      h("p", { class: "lead" }, config.description + " Des rencontres et des ressources pour avancer ensemble, chacun à son rythme."),
+      h("p", { class: "lead" }, config.description + " Des rencontres et des ressources pour avancer ensemble."),
       h("div", { class: "cluster" },
-        link("Découvrir l’association", site("association.html"), "btn"),
-        link("Accéder aux outils", site("outils.html"), "btn secondary"))),
+        link("L’association", site("association.html"), "btn"),
+        link("Espace outils", site("outils.html"), "btn secondary"))),
     h("figure", { class: "hero-image" }, h("img", { src: site("assets/images/atelier-creatif.webp"),
       alt: "Enfants et adultes autour d’une table, avec des dessins et des pictogrammes",
       width: 1247, height: 1261, fetchpriority: "high" })))),
-    section("Ce que nous faisons", h("div", { class: "grid grid-3" }, missions.map(args => card(...args)))),
-    section("Prochains rendez-vous", dataSection("events",
-      items => sortedEvents(items).filter(item => !isPast(item)).slice(0, 3),
-      item => eventCard(item, true), "Aucun événement à venir pour le moment.", "grid grid-3"),
-    { tone: "tone-blue", action: link("Tout l’agenda", site("agenda.html"), "btn secondary") }),
-    section("Dernières actualités", dataSection("news", items => sortedNews(items).slice(0, 3),
-      newsCard, "Aucune actualité pour le moment.", "grid grid-3"),
-    { action: link("Toutes les actualités", site("actualites.html"), "btn secondary") }),
-    section("Revue de presse", dataSection("press", items => sortedPress(items).slice(0, 3),
-      pressCard, "Les publications seront ajoutées ici.", "grid grid-3"),
-    { tone: "tone-rose", action: link("Voir la revue de presse", site("presse.html"), "btn secondary") }),
-    section("Des outils pour le quotidien", toolCards(), {
-      tone: "tone-lavender", description: "Se repérer dans le temps, suivre une routine ou exprimer un besoin.",
-      action: h("div", { class: "cluster" }, link("Ouvrir l’espace outils", site("outils.html"), "btn"),
-        link("Télécharger des pictogrammes", site("pictogrammes.html"), "btn secondary"))
-    }),
-    section("Parlons ensemble", h("p", { class: "muted" },
-      "Écrivez-nous pour poser une question, proposer une activité ou rejoindre l’association."),
-    { action: link("Contacter Lor’Autisme", site("contact.html"), "btn") }));
+    h("section", { class: "wrap home-panels", "aria-label": "Rubriques de l’accueil" },
+      homePanel("Ce que nous faisons", "tone-green",
+        h("div", { class: "grid grid-3" }, missions.map(args => card(...args)))),
+      homePanel("Prochains rendez-vous", "tone-blue",
+        dataSection("events", items => sortedEvents(items).filter(item => !isPast(item)).slice(0, 3),
+          item => eventCard(item, true), "Aucun événement à venir pour le moment.", "grid grid-3"),
+        link("Tout l’agenda", site("agenda.html"), "btn secondary")),
+      homePanel("Des outils pour le quotidien", "tone-lavender", toolCards(),
+        link("Ouvrir l’espace outils", site("outils.html"), "btn"),
+        link("Télécharger des pictogrammes", site("pictogrammes.html"), "btn secondary")),
+      homePanel("Dernières actualités", "tone-cream",
+        dataSection("news", items => sortedNews(items).slice(0, 3), newsCard,
+          "Aucune actualité pour le moment.", "grid grid-3"),
+        link("Toutes les actualités", site("actualites.html"), "btn secondary")),
+      homePanel("Revue de presse", "tone-rose",
+        dataSection("press", items => sortedPress(items).slice(0, 3), pressCard,
+          "Les publications seront ajoutées ici.", "grid grid-3"),
+        link("Voir la revue de presse", site("presse.html"), "btn secondary")),
+      homePanel("Parlons ensemble", "tone-aqua",
+        h("p", { class: "muted" }, "Écrivez-nous pour poser une question, proposer une activité ou rejoindre l’association."),
+        link("Contacter Lor’Autisme", site("contact.html"), "btn"))));
 }
 
 export function associationPage(main, config) {

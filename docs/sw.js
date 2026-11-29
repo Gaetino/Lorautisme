@@ -1,6 +1,6 @@
 const scope = self.registration.scope;
 const prefix = "lorautisme-" + scope;
-const cacheName = prefix + "v5";
+const cacheName = prefix + "v6";
 const paths = [
   "./", "index.html", "association.html", "actualites.html", "article.html", "agenda.html", "ressources.html",
   "contact.html", "pictogrammes.html", "presse.html", "outils.html", "admin.html", "confidentialite.html", "mentions.html", "manifest.webmanifest",

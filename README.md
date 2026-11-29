@@ -54,7 +54,7 @@ Les préférences sont propres au navigateur et à l’appareil. Dans **Espace o
 
 ### Mettre à jour le cache
 
-À chaque livraison de code, remplacez `v5` (ou la version en cours) dans `cacheName` de `docs/sw.js`. Ajoutez à la liste `paths` les fichiers indispensables hors connexion et retirez les chemins supprimés. Le navigateur installe la nouvelle version lorsque les fichiers sont disponibles. Il l’active après la fermeture des anciens onglets ou des fenêtres de l’application. Les fichiers JSON sont consultés sur le réseau en priorité et servis depuis le cache hors connexion.
+À chaque livraison de code, remplacez `v6` (ou la version en cours) dans `cacheName` de `docs/sw.js`. Ajoutez à la liste `paths` les fichiers indispensables hors connexion et retirez les chemins supprimés. Le navigateur installe la nouvelle version lorsque les fichiers sont disponibles. Il l’active après la fermeture des anciens onglets ou des fenêtres de l’application. Les fichiers JSON sont consultés sur le réseau en priorité et servis depuis le cache hors connexion.
 
 ## Déployer sur GitHub Pages
 
