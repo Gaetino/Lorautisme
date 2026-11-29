@@ -1,0 +1,32 @@
+{
+  "name": "Lor’Autisme",
+  "logo": "assets/images/logo.webp",
+  "description": "Soutenir les enfants autistes et leurs familles à Metz et dans sa métropole.",
+  "tagline": "Des familles pour des familles",
+  "contact": {
+    "email": "contact@lorautisme.fr",
+    "secondaryEmail": "lorautisme@gmail.com",
+    "phone": "06 08 28 90 00",
+    "address": "54 boulevard Saint-Symphorien, 57050 Longeville-lès-Metz",
+    "city": "Longeville-lès-Metz",
+    "hours": "",
+    "map": "https://www.openstreetmap.org/search?query=54%20boulevard%20Saint-Symphorien%2C%2057050%20Longeville-l%C3%A8s-Metz"
+  },
+  "socials": [
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/profile.php?id=61576500195514"
+    }
+  ],
+  "links": {
+    "membership": "https://www.helloasso.com/associations/lor-autisme/adhesions/adhesion",
+    "volunteering": "https://www.jeveuxaider.gouv.fr/organisations/38685-lorautisme",
+    "registry": "https://annuaire-entreprises.data.gouv.fr/entreprise/lor-autisme-104945407"
+  },
+  "legal": {
+    "publisher": "Association Lor’Autisme",
+    "siren": "104 945 407",
+    "publicationDirector": "",
+    "host": "GitHub Pages (hébergement prévu)"
+  }
+}

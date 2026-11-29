@@ -1,0 +1,45 @@
+[
+  {
+    "id": "apero-echange-saulny",
+    "title": "Apéro échange",
+    "category": "Rencontres",
+    "description": "Un temps de partage autour des TSA, du TDAH et des troubles Dys avec Stéphane Chetreff, pair aidant familial.",
+    "start": "2026-12-11T18:00:00+01:00",
+    "end": "2026-12-11T20:00:00+01:00",
+    "location": "Restaurant Le Déclic, Saulny",
+    "practical": "Pour toute question, écrivez à l’association.",
+    "image": "assets/images/apero-echange.webp",
+    "imageAlt": "Affiche de l’apéro échange du 11 décembre"
+  },
+  {
+    "id": "cine-relax-asterix",
+    "title": "Ciné Relax · Astérix – Le Royaume de Nubie",
+    "category": "Sorties",
+    "description": "Séance Relax organisée par Lor’Autisme et le Kinepolis Saint-Julien-lès-Metz. Une rencontre avec le Père Noël est annoncée après la séance.",
+    "start": "2026-12-20T10:45:00+01:00",
+    "location": "Kinepolis Saint-Julien-lès-Metz",
+    "practical": "Tarif indiqué sur l’affiche : 6,50 €. Réservation conseillée pour les groupes et les personnes en fauteuil roulant. Contact de la séance : stjulien@cinerelax.org.",
+    "url": "https://culture-relax.org/organizer/cine-relax-saint-julien-les-metz-10e9f9f6-2c16-44d6-a24b-8f8e0347e6ac?event=7490"
+  },
+  {
+    "id": "atelier-reperes-visuels",
+    "title": "Atelier repères visuels",
+    "category": "Ateliers",
+    "description": "Un exemple d’atelier pour préparer une routine en pictogrammes et essayer le timer avec les familles.",
+    "start": "2027-01-16T10:00:00+01:00",
+    "end": "2027-01-16T11:30:00+01:00",
+    "location": "Lieu à définir",
+    "practical": "Événement fictif présenté pour la démonstration.",
+    "demo": true
+  },
+  {
+    "id": "exemple-cafe-echange",
+    "title": "Café échange",
+    "category": "Rencontres",
+    "description": "Exemple de rencontre pour découvrir l’affichage des événements passés.",
+    "start": "2026-10-17",
+    "location": "Metz et sa métropole",
+    "practical": "Événement fictif présenté pour la démonstration.",
+    "demo": true
+  }
+]

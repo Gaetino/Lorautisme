@@ -1,0 +1,9 @@
+Pictogrammes de Sergio Palao pour ARASAAC (https://arasaac.org/).
+Titulaire des droits : Gobierno de Aragón, Espagne.
+Licence : Creative Commons Attribution - Pas d’Utilisation Commerciale - Partage dans les Mêmes Conditions 4.0 International.
+https://creativecommons.org/licenses/by-nc-sa/4.0/
+Conditions d’utilisation : https://arasaac.org/terms-of-use
+
+Fichiers PNG d’origine obtenus via https://api.arasaac.org/v1/pictograms/{identifiant}?resolution=500.
+Les identifiants et libellés utilisés dans le site figurent dans docs/data/pictograms.json.
+Les supports imprimés et les images qui intègrent ces pictogrammes sont diffusés sous la même licence.

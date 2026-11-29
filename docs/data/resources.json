@@ -1,0 +1,47 @@
+[
+  {
+    "id": "fiche-routine",
+    "title": "Ma fiche routine à imprimer",
+    "category": "Documents",
+    "description": "Un support vierge pour écrire ou dessiner les étapes d’une routine.",
+    "url": "assets/documents/ma-fiche-routine.pdf",
+    "download": true
+  },
+  {
+    "id": "guide-reperes",
+    "title": "Préparer une routine visuelle",
+    "category": "Guides pratiques",
+    "description": "Une fiche pour choisir des mots et des images familiers et essayer une première séquence.",
+    "url": "assets/documents/preparer-une-routine.pdf",
+    "download": true
+  },
+  {
+    "id": "support-college",
+    "title": "Tous différents, tous à notre place !",
+    "category": "Pédagogie",
+    "description": "Repères tirés du support de sensibilisation au collège fourni par Lor’Autisme.",
+    "url": "assets/documents/reperes-college.pdf",
+    "download": true
+  },
+  {
+    "id": "mon-parcours",
+    "title": "Mon Parcours Handicap",
+    "category": "Institutions",
+    "description": "Le portail public d’information sur le handicap, à destination des personnes concernées et de leurs proches.",
+    "url": "https://www.monparcourshandicap.gouv.fr/"
+  },
+  {
+    "id": "mdph",
+    "title": "Comprendre le rôle de la MDPH",
+    "category": "Démarches",
+    "description": "Identifier la maison départementale des personnes handicapées et ses missions.",
+    "url": "https://www.monparcourshandicap.gouv.fr/aides/la-maison-departementale-des-personnes-handicapees-mdph-missions-et-fonctionnement"
+  },
+  {
+    "id": "culture-relax",
+    "title": "Culture Relax",
+    "category": "Partenaires et organismes",
+    "description": "Découvrir les séances et spectacles Relax et rechercher une sortie culturelle.",
+    "url": "https://www.culture-relax.org/"
+  }
+]

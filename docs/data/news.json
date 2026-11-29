@@ -1,0 +1,35 @@
+[
+  {
+    "id": "cine-relax-decembre",
+    "title": "Une séance Ciné Relax en décembre",
+    "date": "2026-11-27",
+    "category": "Sorties",
+    "summary": "Une séance adaptée autour d’Astérix au Kinepolis de Saint-Julien-lès-Metz.",
+    "body": "Le dimanche 20 décembre 2026 à 10 h 45, Lor’Autisme et le Kinepolis Saint-Julien-lès-Metz proposent une séance Ciné Relax autour du film Astérix – Le Royaume de Nubie.\n\nL’affiche annonce un son modéré, un éclairage éteint progressivement et la présence de bénévoles. La réservation est conseillée pour les groupes et les personnes qui viennent en fauteuil roulant.",
+    "url": "agenda.html?event=cine-relax-asterix",
+    "linkLabel": "Voir la séance dans l’agenda",
+    "demo": true
+  },
+  {
+    "id": "apero-echange-decembre",
+    "title": "Un apéro pour échanger entre familles",
+    "date": "2026-11-24",
+    "category": "Rencontres",
+    "summary": "Un temps de partage autour des TSA, du TDAH et des troubles Dys à Saulny.",
+    "body": "Le vendredi 11 décembre 2026, de 18 h à 20 h, l’apéro échange se tient au restaurant Le Déclic à Saulny. L’affiche annonce la présence de Stéphane Chetreff, pair aidant familial. Les familles pourront se retrouver pour partager leurs expériences et leurs questions.",
+    "url": "agenda.html?event=apero-echange-saulny",
+    "linkLabel": "Voir la rencontre dans l’agenda",
+    "demo": true
+  },
+  {
+    "id": "outils-du-quotidien",
+    "title": "Quatre outils visuels à essayer en famille",
+    "date": "2026-11-20",
+    "category": "Outils",
+    "summary": "Timer, routines, cartes d’activités et cartes pour exprimer un besoin.",
+    "body": "Les quatre premiers outils de l’espace aident à visualiser le temps, à préparer une transition ou à exprimer un besoin. Vous pouvez les adapter avec l’enfant en reprenant les repères qu’il utilise déjà.\n\nUne frise de pictogrammes, un planning visuel et des scénarios sociaux viennent compléter ces premiers outils. Les réglages sont conservés dans le navigateur de l’appareil. Après une première visite en ligne, les outils et les pictogrammes restent accessibles hors connexion.",
+    "url": "outils.html",
+    "linkLabel": "Découvrir les outils",
+    "demo": true
+  }
+]

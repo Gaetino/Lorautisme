@@ -1,0 +1,31 @@
+.tool-page main { background: linear-gradient(var(--tone-wash, var(--blue)), var(--paper) 30rem); }
+.tool-frame { padding-block: clamp(1rem, 4vw, 2.75rem); display: grid; gap: 1.2rem; }
+.tool-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .7rem; }
+.tool-title { color: var(--tone-ink, var(--ink)); font-size: clamp(2.3rem, 5.5vw, 4rem); }
+.tool-work { width: min(100%, 54rem); margin-inline: auto; }
+.tool-work .btn { min-height: 3.05rem; }
+.tool-card { border: 1px solid var(--line); border-radius: var(--radius); padding: clamp(1rem, 3vw, 2rem); background: white; }
+.tool-card h2 { font-family: var(--sans); font-size: clamp(1.35rem, 3.4vw, 2.05rem); letter-spacing: -.03em; font-weight: 750; }
+.tool-pic { font-size: clamp(2.9rem, 9vw, 6rem); line-height: 1.14; }
+.big-words { font-size: clamp(1.35rem, 4vw, 2.5rem); font-weight: 800; line-height: 1.16; }
+.child-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.child-button { min-height: 6.75rem; color: var(--ink); background: white; border: 1px solid #9aafa1; border-radius: .85rem; display: grid; place-items: center; gap: .35rem; padding: .85rem; text-align: center; font-weight: 750; }
+.child-button:hover { background: var(--tone-wash, var(--sage)); border-color: var(--tone-ink, var(--green)); }
+.child-button span[aria-hidden] { font-size: 2rem; line-height: 1.1; }
+.timer-face { --sector: #3a7d64; --remaining: 100%; aspect-ratio: 1; width: min(64vw, 19rem); margin: .1rem auto; border: .6rem solid #ddede4; border-radius: 50%; overflow: hidden; display: grid; place-items: center; background: conic-gradient(var(--sector) 0% var(--remaining), #f1f5f2 var(--remaining) 100%); }
+.timer-number { border-radius: 1rem; background: #fff; color: var(--ink); padding: .35rem .75rem; font-size: clamp(1.5rem, 7vw, 3rem); font-weight: 800; font-variant-numeric: tabular-nums; }
+.timer-face.compact { width: min(46vw, 10rem); border-width: .35rem; }
+.timer-face.compact .timer-number { font-size: clamp(1.15rem, 4vw, 1.65rem); }
+.clock-finish { background: #e3f0e3; padding: .5rem .9rem; border-radius: .6rem; font-weight: 800; }
+.tool-image { max-height: 14rem; width: 100%; object-fit: contain; border-radius: .75rem; }
+.next-card { background: #e7f0f8; }
+.current-card { background: #e4eee3; }
+.preset-list { justify-content: center; }
+.parent-panel { margin-top: .35rem; text-align: left; }
+.parent-panel .field, .tool-settings .field { width: min(100%, 26rem); }
+.routine-time { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; margin: 0; }
+.routine-time legend { font-weight: 750; padding-inline: .3rem; }
+.focus-mode :is(.skip-link,.site-header,.site-footer,.tool-title,.tool-help,.parent-panel,.tool-back) { display: none !important; }
+.focus-mode .tool-top { justify-content: end; }
+#contenu:fullscreen { background: var(--tone-wash, var(--paper)); overflow: auto; }
+@media (max-width: 36rem) { .child-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }

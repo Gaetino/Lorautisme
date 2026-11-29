@@ -1,0 +1,230 @@
+[
+  {
+    "key": "lever",
+    "id": 5099,
+    "label": "Se lever",
+    "category": "À la maison"
+  },
+  {
+    "key": "dejeuner",
+    "id": 4626,
+    "label": "Petit-déjeuner",
+    "category": "Repas"
+  },
+  {
+    "key": "dents",
+    "id": 2326,
+    "label": "Se brosser les dents",
+    "category": "Hygiène"
+  },
+  {
+    "key": "habiller",
+    "id": 2781,
+    "label": "S’habiller",
+    "category": "À la maison"
+  },
+  {
+    "key": "douche",
+    "id": 2370,
+    "label": "Prendre une douche",
+    "category": "Hygiène"
+  },
+  {
+    "key": "mains",
+    "id": 8977,
+    "label": "Se laver les mains",
+    "category": "Hygiène"
+  },
+  {
+    "key": "pyjama",
+    "id": 2522,
+    "label": "Mettre son pyjama",
+    "category": "À la maison"
+  },
+  {
+    "key": "chaussures",
+    "id": 14534,
+    "label": "Mettre ses chaussures",
+    "category": "À la maison"
+  },
+  {
+    "key": "sac",
+    "id": 2475,
+    "label": "Préparer son sac",
+    "category": "École et sorties"
+  },
+  {
+    "key": "ecole",
+    "id": 3082,
+    "label": "Aller à l’école",
+    "category": "École et sorties"
+  },
+  {
+    "key": "lire",
+    "id": 7141,
+    "label": "Lire",
+    "category": "Activités"
+  },
+  {
+    "key": "devoirs",
+    "id": 11228,
+    "label": "Faire ses devoirs",
+    "category": "École et sorties"
+  },
+  {
+    "key": "jouer",
+    "id": 2439,
+    "label": "Jouer",
+    "category": "Activités"
+  },
+  {
+    "key": "dessiner",
+    "id": 8088,
+    "label": "Dessiner",
+    "category": "Activités"
+  },
+  {
+    "key": "repas",
+    "id": 4609,
+    "label": "Prendre un repas",
+    "category": "Repas"
+  },
+  {
+    "key": "boire",
+    "id": 2276,
+    "label": "Boire",
+    "category": "Repas"
+  },
+  {
+    "key": "gouter",
+    "id": 4694,
+    "label": "Prendre le goûter",
+    "category": "Repas"
+  },
+  {
+    "key": "pause",
+    "id": 36109,
+    "label": "Faire une pause",
+    "category": "Activités"
+  },
+  {
+    "key": "reposer",
+    "id": 28649,
+    "label": "Se reposer",
+    "category": "À la maison"
+  },
+  {
+    "key": "coucher",
+    "id": 4553,
+    "label": "Se coucher",
+    "category": "À la maison"
+  },
+  {
+    "key": "toilettes",
+    "id": 5921,
+    "label": "Aller aux toilettes",
+    "category": "Hygiène"
+  },
+  {
+    "key": "sport",
+    "id": 7010,
+    "label": "Faire du sport",
+    "category": "Activités"
+  },
+  {
+    "key": "musique",
+    "id": 29720,
+    "label": "Écouter de la musique",
+    "category": "Activités"
+  },
+  {
+    "key": "ranger",
+    "id": 8680,
+    "label": "Ranger ses jouets",
+    "category": "À la maison"
+  },
+  {
+    "key": "medecin",
+    "id": 6561,
+    "label": "Aller chez le médecin",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "attendre",
+    "id": 36914,
+    "label": "Attendre",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "ecouter",
+    "id": 2381,
+    "label": "Écouter",
+    "category": "École et sorties"
+  },
+  {
+    "key": "aide",
+    "id": 32648,
+    "label": "Demander de l’aide",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "bus",
+    "id": 38090,
+    "label": "Prendre le bus",
+    "category": "École et sorties"
+  },
+  {
+    "key": "sortie",
+    "id": 11396,
+    "label": "Faire une sortie scolaire",
+    "category": "École et sorties"
+  },
+  {
+    "key": "pique-nique",
+    "id": 10236,
+    "label": "Pique-niquer",
+    "category": "Repas"
+  },
+  {
+    "key": "musee",
+    "id": 3132,
+    "label": "Visiter un musée",
+    "category": "École et sorties"
+  },
+  {
+    "key": "maison",
+    "id": 5957,
+    "label": "Rentrer à la maison",
+    "category": "À la maison"
+  },
+  {
+    "key": "bonjour",
+    "id": 6522,
+    "label": "Dire bonjour",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "au-revoir",
+    "id": 5896,
+    "label": "Dire au revoir",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "parler",
+    "id": 6517,
+    "label": "Parler",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "examen",
+    "id": 27142,
+    "label": "Passer un examen médical",
+    "category": "Rendez-vous"
+  },
+  {
+    "key": "voiture",
+    "id": 2339,
+    "label": "Prendre la voiture",
+    "category": "École et sorties"
+  }
+]
