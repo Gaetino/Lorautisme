@@ -1,19 +1,5 @@
-import { h, link, button, site, download, status, announce } from "../../js/dom.js";
-
-export const credit = "Pictogrammes : Sergio Palao · ARASAAC · Gobierno de Aragón · CC BY-NC-SA 4.0";
-const license = "https://creativecommons.org/licenses/by-nc-sa/4.0/";
-const origin = "https://arasaac.org/";
-
-export const pictoSource = item => site("assets/pictograms/arasaac/" + item.id + ".png");
-
-export function pictoImage(item) {
-  return item && h("img", { class: "visual-picto", src: pictoSource(item), alt: "", width: 100, height: 100 });
-}
-
-export function attribution() {
-  return h("p", { class: "visual-credit" }, "Pictogrammes : Sergio Palao · ", link("ARASAAC", origin),
-    " · Gobierno de Aragón · ", link("CC BY-NC-SA 4.0", license));
-}
+import { h, button, download, status, announce } from "../../js/dom.js";
+import { attribution, creditLines, documentSources, pictogramImage, pictogramURL, readyImage } from "../../js/pictograms.js";
 
 export function visualDocument(title, groups, pictograms, controls) {
   return h("section", { class: "tool-card visual-document stack", "aria-label": "Support visuel" },
@@ -24,11 +10,11 @@ export function visualDocument(title, groups, pictograms, controls) {
         h("li", { class: "visual-card", "data-card-id": card.id },
           h("div", { class: "visual-card-body" },
             h("span", { class: "visual-order", "aria-hidden": "true" }, index + 1),
-            pictoImage(pictograms.get(card.picto)),
+            pictogramImage(pictograms.get(card.picto)),
             card.time && h("time", { datetime: card.time, class: "visual-time" }, card.time.replace(":", " h ")),
             h("p", {}, card.label)),
           controls?.(card, group.cards, index)))) : h("p", { class: "muted screen-only" }, "Aucun pictogramme."))),
-    attribution());
+    attribution(documentSources(groups, pictograms)));
 }
 
 function wrapLines(context, text, width) {
@@ -91,11 +77,12 @@ async function exportPNG(title, groups, pictograms) {
     layout.push({ label: group.label, labelY, cards });
     y += 14;
   }
-  canvas.height = y + margin + 24;
+  const credits = creditLines(documentSources(groups, pictograms));
+  canvas.height = y + margin + credits.length * 30;
   const imageKeys = new Set(layout.flatMap(group => group.cards.map(card => card.picto)));
   const images = new Map(await Promise.all([...imageKeys].map(async key => {
     const item = pictograms.get(key);
-    return [key, item ? await loadPicture(pictoSource(item)) : null];
+    return [key, item ? await loadPicture(await pictogramURL(item)) : null];
   })));
   context.fillStyle = "#fff";
   context.fillRect(0, 0, canvas.width, canvas.height);
@@ -132,7 +119,7 @@ async function exportPNG(title, groups, pictograms) {
   }
   context.fillStyle = "#4c6057";
   context.font = "22px system-ui";
-  context.fillText(credit, margin, y + 20);
+  credits.forEach((text, index) => context.fillText(text, margin, y + 20 + index * 30));
   const blob = await new Promise(resolve => canvas.toBlob(resolve, "image/png"));
   if (!blob) throw new Error("Impossible de générer l’image.");
   const name = title.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase()
@@ -146,7 +133,7 @@ export function outputControls(preview, getDocument, pictograms) {
     print.disabled = true;
     try {
       announce(feedback, "");
-      await Promise.all([...preview.querySelectorAll("img")].map(image => image.decode()));
+      await Promise.all([...preview.querySelectorAll("img")].map(readyImage));
       window.print();
     } catch {
       announce(feedback, "Les pictogrammes n’ont pas pu être chargés. Réessaie avant d’imprimer.", true);

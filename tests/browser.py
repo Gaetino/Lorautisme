@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from datetime import datetime, timezone
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -12,7 +13,7 @@ DEMO_DATE = datetime(2026, 11, 29, 10, tzinfo=timezone.utc)
 ROOT = Path(__file__).resolve().parents[1]
 ROUTES = [
     "", "association.html", "actualites.html", "article.html?id=cine-relax-decembre",
-    "agenda.html", "ressources.html", "contact.html", "outils.html", "admin.html",
+    "agenda.html", "ressources.html", "pictogrammes.html", "presse.html", "contact.html", "outils.html", "admin.html",
     "confidentialite.html", "mentions.html", "tools/timer/index.html", "tools/routines/index.html",
     "tools/now-next/index.html", "tools/emotions/index.html", "tools/routines/reglages.html",
     "tools/frise/index.html", "tools/planning/index.html", "tools/scenarios/index.html",
@@ -331,6 +332,7 @@ def visual_tools(page, base):
 
     page_at(page, base, "tools/planning/index.html")
     page.get_by_label("Moment de la journée").select_option("afternoon")
+    page.get_by_role("searchbox").fill("goûter")
     page.get_by_role("button", name="Ajouter « Prendre le goûter »", exact=True).click()
     page.get_by_role("button", name="Modifier « Prendre le goûter »", exact=True).click()
     dialog = page.get_by_role("dialog")
@@ -352,6 +354,47 @@ def visual_tools(page, base):
     expect(page.locator(".visual-card")).to_have_count(7)
     page.get_by_role("button", name="Retirer « Je prépare mon sac pour la sortie. »").click()
     expect(page.locator(".visual-card")).to_have_count(6)
+
+
+def julie_and_press(page, base):
+    page_at(page, base, "")
+    expect(page.locator("h1")).to_have_text("Parce que personne ne devrait être seul face à l'autisme")
+    expect(page.locator(".hero-image img")).to_have_js_property("complete", True)
+    assert page.locator(".hero-image img").evaluate("(img) => img.naturalWidth") == 1247
+    page_at(page, base, "contact.html")
+    expect(page.get_by_role("link", name="Envoyer un e-mail")).to_have_attribute("href", "mailto:lorautisme@gmail.com")
+    expect(page.locator("main").get_by_role("link", name="Instagram")).to_have_attribute("href", "https://www.instagram.com/lorautisme/")
+    expect(page.locator("main").get_by_role("link", name="Facebook")).to_be_visible()
+
+    page_at(page, base, "presse.html")
+    expect(page.locator("main article")).to_have_count(3)
+    expect(page.get_by_text("Les outils de Julie dans un reportage")).to_be_visible()
+    expect(page.get_by_role("link", name="Lire l’Agenda Seniors")).to_have_attribute("href", re.compile(r"^https://metz\.fr/"))
+
+    page_at(page, base, "pictogrammes.html")
+    expect(page.get_by_role("heading", name="Pictogrammes à télécharger")).to_be_visible()
+    expect(page.locator("main article")).to_have_count(24)
+    page.get_by_role("searchbox").fill("casque anti-bruit")
+    expect(page.locator("main article")).to_have_count(1)
+    picture = page.locator(".pictogram-tile img")
+    expect(picture).to_have_attribute("src", re.compile(r"^data:image/png;base64,"))
+    assert picture.evaluate("async im => { await im.decode(); return im.naturalWidth; }") > 0
+    color = download_file(page, page.get_by_role("button", name="Télécharger « Casque anti-bruit » · Couleur"), "casque-anti-bruit.png")
+    mono = download_file(page, page.get_by_role("button", name="Télécharger « Casque anti-bruit » · Noir et blanc"), "casque-anti-bruit-nb.png")
+    assert color.startswith(bytes.fromhex("89504e470d0a1a0a")) and mono.startswith(bytes.fromhex("89504e470d0a1a0a"))
+    assert color != mono
+
+    page_at(page, base, "tools/scenarios/index.html")
+    page.get_by_role("button", name="Je visite une caserne de pompiers", exact=True).click()
+    expect(page.locator(".visual-card")).to_have_count(11)
+    expect(page.locator(".visual-document").get_by_role("link", name="Album de Julie")).to_be_visible()
+
+    page_at(page, base, "tools/emotions/index.html")
+    joy = page.get_by_role("button", name="Je suis content.", exact=True)
+    expect(joy.locator("img")).to_have_attribute("src", re.compile(r"^data:image/png;base64,"))
+    joy.click()
+    expect(page.get_by_role("dialog").locator("img")).to_have_attribute("src", re.compile(r"^data:image/png;base64,"))
+    page.get_by_role("button", name="Revenir aux cartes").click()
 
 
 def admin(page, base):
@@ -401,7 +444,7 @@ def admin(page, base):
     page.get_by_label("Titre *", exact=True).fill("Fiche routine adaptée")
     page.get_by_role("button", name="Enregistrer dans la liste").click()
     resources = download_file(page, page.get_by_role("button", name="Exporter le fichier JSON"), "resources.json")
-    assert json.loads(resources)[0]["title"] == "Fiche routine adaptée"
+    assert next(item for item in json.loads(resources) if item["id"] == "fiche-routine")["title"] == "Fiche routine adaptée"
 
 
 def offline(context, page, base):
@@ -417,14 +460,18 @@ def offline(context, page, base):
         for route in ["outils.html", *(route for route in ROUTES if route.startswith("tools/"))]:
             page_at(page, base, route)
         page_at(page, base, "tools/frise/index.html")
+        page.get_by_role("searchbox").fill("petit-dejeuner")
         page.get_by_role("button", name="Ajouter « Petit-déjeuner »", exact=True).click()
         image = page.locator(".visual-document img")
         expect(image).to_have_js_property("complete", True)
         assert image.evaluate("(image) => image.naturalWidth") > 0
         download_file(page, page.get_by_role("button", name="Télécharger le PNG"), "ma-frise.png")
+        page_at(page, base, "pictogrammes.html")
+        page.get_by_role("searchbox").fill("Casque anti-bruit")
+        download_file(page, page.get_by_role("button", name="Télécharger « Casque anti-bruit » · Noir et blanc"), "casque-anti-bruit-nb.png")
         page_at(page, base, "tools/emotions/index.html")
         page.get_by_role("button", name="Je suis content.", exact=True).click()
-        expect(page.get_by_role("dialog")).to_be_visible()
+        expect(page.get_by_role("dialog").locator("img")).to_have_attribute("src", re.compile(r"^data:image/png;base64,"))
         page_at(page, base, "outils.html#reglages")
         download_file(page, page.get_by_role("button", name="Exporter les réglages"), "lorautisme-reglages.json")
         page_at(page, base, "article.html?id=cine-relax-decembre")
@@ -465,7 +512,7 @@ def main():
         page.on("pageerror", lambda error: errors.append(str(error)))
         page.on("console", lambda message: errors.append(message.text) if message.type == "error" else None)
         page.clock.install(time=DEMO_DATE)
-        for test in [editorial, timer, routines, visual_tools, cards_and_preferences, admin]:
+        for test in [editorial, timer, routines, visual_tools, cards_and_preferences, julie_and_press, admin]:
             test(page, base)
             print(test.__name__ + " OK", flush=True)
         context.close()

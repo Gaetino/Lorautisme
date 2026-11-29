@@ -1,16 +1,17 @@
-import { h, button, field, data, select, textInput, status, announce, confirmation } from "../../js/dom.js";
+import { h, button, field, link, site, select, textInput, status, announce, confirmation } from "../../js/dom.js";
 import { toolFrame, makeId, editorForm, labelInput, loadState, saveState, moveItem } from "../../js/toolkit.js";
 import { maximumCards, periods } from "./model.js";
-import { attribution, pictoImage, visualDocument, outputControls } from "./document.js";
+import { visualDocument, outputControls } from "./document.js";
+import { attribution, pictogramCatalog, pictogramImage, searchPictogram } from "../../js/pictograms.js";
 
 const descriptions = {
   strip: "Ajoute des pictogrammes dans l’ordre de ton choix, puis imprime ta frise.",
   day: "Place les activités de ta journée dans les différents moments. Tu peux ajouter une heure."
 };
-const normalize = value => value.normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const pageSize = 32;
 
 export async function renderBuilder(main, kind) {
-  const entries = await data("pictograms");
+  const entries = await pictogramCatalog();
   const pictograms = new Map(entries.map(item => [item.key, item]));
   const plan = kind === "day";
   const frame = toolFrame(main, plan ? "planning" : "frise", descriptions[kind]);
@@ -26,6 +27,7 @@ export async function renderBuilder(main, kind) {
     ...categories.map(value => ({ value, label: value }))]);
   const period = select("Moment de la journée", periods, periods[0].value);
   const matches = status();
+  let limit = pageSize;
 
   function documentData() {
     return { title: board().title, groups: plan ? periods.map(({ value, label }) => ({
@@ -56,7 +58,7 @@ export async function renderBuilder(main, kind) {
     const editError = status();
     const dialog = h("dialog", { class: "dialog", "aria-labelledby": "edit-visual-title" });
     const caption = labelInput(card.label);
-    const picto = select("Pictogramme", entries.map(item => ({ value: item.key, label: item.label })), card.picto);
+    const picto = select("Pictogramme", entries.map(item => ({ value: item.key, label: item.toolLabel || item.label })), card.picto);
     picto.name = "picto";
     const form = editorForm(values => {
       const label = values.get("label").trim();
@@ -133,7 +135,7 @@ export async function renderBuilder(main, kind) {
       announce(matches, "Le support peut contenir jusqu’à " + maximumCards + " cartes.", true);
       return;
     }
-    const card = { id: makeId(), picto: item.key, label: item.label };
+    const card = { id: makeId(), picto: item.key, label: item.toolLabel || item.label };
     if (plan) Object.assign(card, { period: period.value, time: "" });
     if (save({ ...board(), cards: [...board().cards, card] })) {
       announce(matches, item.label + " ajouté" + (plan ? " · " + period.selectedOptions[0].label : "") + ".");
@@ -143,16 +145,25 @@ export async function renderBuilder(main, kind) {
   }
 
   function drawLibrary() {
-    const query = normalize(search.value.trim());
     const filtered = entries.filter(item => (!category.value || item.category === category.value) &&
-      normalize(item.label).includes(query));
-    library.replaceChildren(...filtered.map(item =>
-      button([pictoImage(item), h("span", {}, item.label)], () => add(item), "child-button visual-choice",
-        { "aria-label": "Ajouter « " + item.label + " »" })));
+      searchPictogram(item, search.value));
+    library.replaceChildren(...filtered.slice(0, limit).map(item => {
+      const label = item.toolLabel || item.label;
+      return button([pictogramImage(item), h("span", {}, label)], () => add(item), "child-button visual-choice",
+        { "aria-label": "Ajouter « " + label + " »" });
+    }));
+    more.hidden = filtered.length <= limit;
     announce(matches, filtered.length ? filtered.length + (filtered.length === 1 ? " pictogramme" : " pictogrammes") : "Aucun pictogramme trouvé.");
   }
-  search.addEventListener("input", drawLibrary);
-  category.addEventListener("change", drawLibrary);
+  const more = button("Afficher plus de pictogrammes", () => {
+    const previous = limit;
+    limit += pageSize;
+    drawLibrary();
+    library.children[previous]?.focus();
+  });
+  function resetLibrary() { limit = pageSize; drawLibrary(); }
+  search.addEventListener("input", resetLibrary);
+  category.addEventListener("change", resetLibrary);
   title.addEventListener("change", () => {
     const value = title.value.trim();
     if (!value || !save({ ...board(), title: value })) title.value = board().title;
@@ -166,7 +177,8 @@ export async function renderBuilder(main, kind) {
       h("h2", {}, "Ajouter un pictogramme"),
       h("div", { class: "visual-filters" }, field("Rechercher un pictogramme", search), field("Catégorie", category),
         plan && field("Moment de la journée", period)),
-      matches, library, attribution()));
+      matches, library, h("div", {}, more), attribution(["julie", "arasaac"]),
+      h("div", {}, link("Télécharger les pictogrammes de Julie", site("pictogrammes.html"), "btn secondary"))));
   draw();
   drawLibrary();
 }

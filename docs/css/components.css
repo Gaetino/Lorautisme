@@ -8,7 +8,7 @@
 .nav .nav-tools { background: var(--brand-blue); color: white; margin-left: .45rem; padding-inline: .85rem; }
 .nav .nav-tools:hover, .nav .nav-tools[aria-current="page"] { background: var(--brand-blue-dark); color: white; }
 .menu-button { display: none !important; }
-@media (max-width: 61rem) {
+@media (max-width: 69rem) {
   .menu-button { display: inline-flex !important; }
   .nav { display: none; position: absolute; inset: 100% 0 auto; background: white; border-bottom: 1px solid var(--line); padding: .75rem 1rem; box-shadow: var(--shadow); }
   .nav.is-open { display: grid; }
@@ -26,63 +26,63 @@
 .icon { display: inline-grid; place-items: center; flex: none; width: 2.9rem; height: 2.9rem; background: var(--tone-chip, var(--sage)); border-radius: .75rem; font-size: 1.45rem; line-height: 1; }
 /* Light washes and darker text derived from the logo colours. */
 .tone-blue {
-  --tone-wash: #f0f6ff;
-  --tone-chip: #dceaff;
+  --tone-wash: #eaf4ff;
+  --tone-chip: #cfe7ff;
   --tone-line: #c6d9ee;
-  --tone-accent: #729bd0;
+  --tone-accent: #4e8cc6;
   --tone-ink: #214d80;
 }
 .tone-green {
-  --tone-wash: #f0f8ee;
-  --tone-chip: #dbefd4;
+  --tone-wash: #edf8e8;
+  --tone-chip: #d2edc9;
   --tone-line: #ccdfc8;
-  --tone-accent: #79a66c;
+  --tone-accent: #62a453;
   --tone-ink: #315c32;
 }
 .tone-cream {
-  --tone-wash: #fff8e6;
-  --tone-chip: #ffecae;
+  --tone-wash: #fff5d9;
+  --tone-chip: #ffe58a;
   --tone-line: #eadcb6;
-  --tone-accent: #c49233;
+  --tone-accent: #c48b22;
   --tone-ink: #6a4d17;
 }
 .tone-rose {
-  --tone-wash: #fff2f0;
-  --tone-chip: #fadcd7;
+  --tone-wash: #ffece9;
+  --tone-chip: #fbd4ce;
   --tone-line: #eccdc9;
-  --tone-accent: #cc8279;
+  --tone-accent: #d5675c;
   --tone-ink: #823e39;
 }
 .tone-apricot {
-  --tone-wash: #fff4eb;
-  --tone-chip: #ffe3cd;
+  --tone-wash: #fff0e3;
+  --tone-chip: #ffddbe;
   --tone-line: #ebd2be;
-  --tone-accent: #c98e64;
+  --tone-accent: #d98045;
   --tone-ink: #814b2c;
 }
 .tone-aqua {
-  --tone-wash: #edf8f7;
-  --tone-chip: #d4eeeb;
+  --tone-wash: #e8f8f5;
+  --tone-chip: #c5ebe5;
   --tone-line: #c1deda;
-  --tone-accent: #6fa8a2;
+  --tone-accent: #51a29b;
   --tone-ink: #295e59;
 }
 .tone-lavender {
-  --tone-wash: #f7f3fc;
-  --tone-chip: #eae0f7;
+  --tone-wash: #f3ecfc;
+  --tone-chip: #e6d6fa;
   --tone-line: #dcd0eb;
-  --tone-accent: #a28ac2;
+  --tone-accent: #9975c5;
   --tone-ink: #5d487e;
 }
 .kicker { color: var(--brand-blue-dark); font-weight: 800; font-size: .88rem; letter-spacing: .12em; text-transform: uppercase; }
-.hero { background: linear-gradient(116deg, #fff3d5, #fffaf0 34%, #e6f1fc); border-bottom: 1px solid var(--line); }
+.hero { background: linear-gradient(116deg, #ffefc0, #fff8e6 33%, #dceeff); border-bottom: 1px solid var(--line); }
 .hero-inner { min-height: 31rem; display: grid; grid-template-columns: 1.04fr 1fr; align-items: center; gap: clamp(1.25rem, 4vw, 4rem); padding-block: clamp(2.5rem, 6vw, 5.2rem); }
 .hero-copy { gap: 1.35rem; }
-.hero-copy h1 { max-width: 12ch; }
+.hero-copy h1 { max-width: 16ch; font-size: clamp(2.65rem, 5.15vw, 4.65rem); text-wrap: balance; }
 .hero-copy h1 em { color: var(--brand-blue); font-weight: 400; }
 .hero-copy .lead { font-size: clamp(1.06rem, 1.5vw, 1.2rem); max-width: 45ch; color: var(--muted); }
-.hero-image { margin: 0; overflow: hidden; border-radius: 50% 50% 1.5rem 1.5rem / 32% 32% 1.5rem 1.5rem; aspect-ratio: 1.28; background: #d6e7d7; }
-.hero-image img { width: 100%; height: 100%; object-fit: cover; }
+.hero-image { margin: 0; overflow: hidden; border-radius: 50% 50% 1.5rem 1.5rem / 32% 32% 1.5rem 1.5rem; aspect-ratio: 1.12; background: #d6e7d7; }
+.hero-image img { width: 100%; height: 100%; object-fit: cover; object-position: center 47%; }
 .section { padding-block: clamp(2.65rem, 5.6vw, 5rem); }
 .section + .section { border-top: 1px solid var(--line); }
 .section-tint { background: var(--tone-wash, var(--paper)); }
@@ -142,7 +142,7 @@ details[open] > summary { margin-bottom: .45rem; }
 .dialog::backdrop { background: #173e3060; }
 @media (max-width: 45rem) {
   .hero-inner { grid-template-columns: 1fr; min-height: auto; gap: 1.8rem; }
-  .hero-image { max-width: 34rem; aspect-ratio: 1.55; }
+  .hero-image { max-width: 34rem; aspect-ratio: 1.17; }
   .calendar > div { padding: .15rem; }
 }
 @media (max-width: 24rem) { .brand span { font-size: 1rem; } .header-inner { gap: .3rem; } }

@@ -1,0 +1,402 @@
+[
+  {
+    "title": "Je vais au club de cyclisme",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "cyclisme-1",
+        "Je prépare mon sac."
+      ],
+      [
+        "cyclisme-2",
+        "Je prends la voiture."
+      ],
+      [
+        "cyclisme-3",
+        "Je me prépare dans les vestiaires."
+      ],
+      [
+        "cyclisme-4",
+        "Je dis bonjour et j’écoute."
+      ],
+      [
+        "cyclisme-5",
+        "Je m’échauffe."
+      ],
+      [
+        "cyclisme-6",
+        "Je participe aux exercices de cyclisme."
+      ],
+      [
+        "cyclisme-7",
+        "Je bois de l’eau si j’ai soif."
+      ],
+      [
+        "cyclisme-8",
+        "Je me change et je range mes affaires."
+      ],
+      [
+        "cyclisme-9",
+        "Je dis au revoir."
+      ],
+      [
+        "cyclisme-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "cyclisme-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je vais à l’escrime",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "escrime-1",
+        "Je prépare mon sac."
+      ],
+      [
+        "escrime-2",
+        "Je prends la voiture."
+      ],
+      [
+        "escrime-3",
+        "Je me prépare dans les vestiaires."
+      ],
+      [
+        "escrime-4",
+        "Je dis bonjour et j’écoute."
+      ],
+      [
+        "escrime-5",
+        "Je m’échauffe."
+      ],
+      [
+        "escrime-6",
+        "Je participe aux exercices d’escrime."
+      ],
+      [
+        "escrime-7",
+        "Je bois de l’eau si j’ai soif."
+      ],
+      [
+        "escrime-8",
+        "Je range le matériel et je me change."
+      ],
+      [
+        "escrime-9",
+        "Je dis au revoir."
+      ],
+      [
+        "escrime-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "escrime-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je vais au patinage artistique",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "patinage-1",
+        "Je prépare mon sac."
+      ],
+      [
+        "patinage-2",
+        "Je prends la voiture."
+      ],
+      [
+        "patinage-3",
+        "Je me prépare dans les vestiaires."
+      ],
+      [
+        "patinage-4",
+        "Je dis bonjour et j’écoute."
+      ],
+      [
+        "patinage-5",
+        "Je m’échauffe."
+      ],
+      [
+        "patinage-6",
+        "Je participe aux exercices de patinage."
+      ],
+      [
+        "patinage-7",
+        "Je bois de l’eau si j’ai soif."
+      ],
+      [
+        "patinage-8",
+        "Je range le matériel et je me change."
+      ],
+      [
+        "patinage-9",
+        "Je dis au revoir."
+      ],
+      [
+        "patinage-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "patinage-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je vais au badminton",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "badminton-1",
+        "Je prépare mon sac."
+      ],
+      [
+        "badminton-2",
+        "Je prends la voiture."
+      ],
+      [
+        "badminton-3",
+        "Je me prépare dans les vestiaires."
+      ],
+      [
+        "badminton-4",
+        "Je dis bonjour et j’écoute."
+      ],
+      [
+        "badminton-5",
+        "Je m’échauffe."
+      ],
+      [
+        "badminton-6",
+        "Je participe aux exercices de badminton."
+      ],
+      [
+        "badminton-7",
+        "Je bois de l’eau si j’ai soif."
+      ],
+      [
+        "badminton-8",
+        "Je range le matériel et je me change."
+      ],
+      [
+        "badminton-9",
+        "Je dis au revoir."
+      ],
+      [
+        "badminton-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "badminton-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je visite une caserne de pompiers",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "pompiers-1",
+        "Je prends la voiture."
+      ],
+      [
+        "pompiers-2",
+        "J’arrive à la caserne."
+      ],
+      [
+        "pompiers-3",
+        "J’entre et je découvre les lieux."
+      ],
+      [
+        "pompiers-4",
+        "Je découvre les espaces et les véhicules."
+      ],
+      [
+        "pompiers-5",
+        "J’observe un camion de pompiers."
+      ],
+      [
+        "pompiers-6",
+        "Je découvre les équipements."
+      ],
+      [
+        "pompiers-7",
+        "Je peux écouter les explications."
+      ],
+      [
+        "pompiers-8",
+        "Je respecte les consignes."
+      ],
+      [
+        "pompiers-9",
+        "Je termine la visite."
+      ],
+      [
+        "pompiers-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "pompiers-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je visite un zoo",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "zoo-1",
+        "Je prends la voiture."
+      ],
+      [
+        "zoo-2",
+        "J’arrive au zoo."
+      ],
+      [
+        "zoo-3",
+        "J’entre avec mon billet."
+      ],
+      [
+        "zoo-4",
+        "Je découvre le zoo."
+      ],
+      [
+        "zoo-5",
+        "J’observe les animaux."
+      ],
+      [
+        "zoo-6",
+        "Je peux prendre le temps de les regarder."
+      ],
+      [
+        "zoo-7",
+        "Je lis les panneaux avec un adulte."
+      ],
+      [
+        "zoo-8",
+        "Je respecte les consignes."
+      ],
+      [
+        "zoo-9",
+        "Je termine la visite."
+      ],
+      [
+        "zoo-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "zoo-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je visite une ferme",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "ferme-1",
+        "Je prends la voiture."
+      ],
+      [
+        "ferme-2",
+        "J’arrive à la ferme."
+      ],
+      [
+        "ferme-3",
+        "J’entre et je découvre les lieux."
+      ],
+      [
+        "ferme-4",
+        "Je découvre les espaces de la ferme."
+      ],
+      [
+        "ferme-5",
+        "J’observe les animaux."
+      ],
+      [
+        "ferme-6",
+        "Je peux prendre le temps de les regarder."
+      ],
+      [
+        "ferme-7",
+        "Je peux écouter les explications."
+      ],
+      [
+        "ferme-8",
+        "Je respecte les consignes."
+      ],
+      [
+        "ferme-9",
+        "Je termine la visite."
+      ],
+      [
+        "ferme-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "ferme-11",
+        "C’est terminé !"
+      ]
+    ]
+  },
+  {
+    "title": "Je visite un aquarium",
+    "help": "Les étapes peuvent varier selon la sortie ou l’activité. Adapte-les avec un adulte si besoin.",
+    "steps": [
+      [
+        "aquarium-1",
+        "Je prends la voiture."
+      ],
+      [
+        "aquarium-2",
+        "J’arrive à l’aquarium."
+      ],
+      [
+        "aquarium-3",
+        "J’entre avec mon billet."
+      ],
+      [
+        "aquarium-4",
+        "Je découvre les salles."
+      ],
+      [
+        "aquarium-5",
+        "J’observe les poissons."
+      ],
+      [
+        "aquarium-6",
+        "Je peux prendre le temps de les regarder."
+      ],
+      [
+        "aquarium-7",
+        "Je lis les panneaux avec un adulte."
+      ],
+      [
+        "aquarium-8",
+        "Je respecte les consignes."
+      ],
+      [
+        "aquarium-9",
+        "Je termine la visite."
+      ],
+      [
+        "aquarium-10",
+        "Je rentre à la maison."
+      ],
+      [
+        "aquarium-11",
+        "C’est terminé !"
+      ]
+    ]
+  }
+]

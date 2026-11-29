@@ -29,3 +29,9 @@
 .focus-mode .tool-top { justify-content: end; }
 #contenu:fullscreen { background: var(--tone-wash, var(--paper)); overflow: auto; }
 @media (max-width: 36rem) { .child-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+
+.glyph-picture { width: 3rem; height: 3rem; object-fit: contain; border-radius: .45rem; }
+.glyph-picture.tool-pic { width: min(26vw, 7.2rem); height: min(26vw, 7.2rem); }
+.summary-glyph { display: inline-block; vertical-align: middle; }
+.glyph-picture.summary-glyph { width: 1.6rem; height: 1.6rem; }
+.tool-frame > .visual-credits { width: min(100%, 54rem); margin-inline: auto; color: var(--muted); font-size: .87rem; }

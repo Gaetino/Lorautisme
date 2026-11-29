@@ -1,5 +1,6 @@
 import { h, link, button, check, field, fileInput, status, announce, download, confirmation, site, root, select, textInput } from "./dom.js";
 import { tools } from "./registry.js";
+import { attribution, pictogramCatalog, pictogramImage } from "./pictograms.js";
 
 const keyPrefix = "lorautisme:" + root.pathname + ":";
 const schema = 2;
@@ -9,7 +10,22 @@ export const glyphs = ["⏱️", "🪥", "👕", "🧺", "✏️", "🚿", "📚
 
 export const validLabel = value => typeof value === "string" && !!value.trim() && value.length <= 90;
 export const validId = value => typeof value === "string" && /^[a-z0-9-]{1,70}$/i.test(value);
-export const validGlyph = value => glyphs.includes(value);
+const julieGlyphs = new Map();
+const everydayGlyphs = [
+  "dents", "douche", "toilettes", "salle-de-bain-savon", "salle-de-bain-dentifrice",
+  "boire", "manger", "boissons-eau", "les-feculents-cereales", "les-fruits-pomme",
+  "maison", "la-maison-chambre", "la-maison-lit", "la-maison-jardin",
+  "jeux-et-jouets-peluche", "jeux-et-jouets-livre-de-coloriage", "musique", "cyclisme-1",
+  "heureux", "triste", "peur", "bruit", "pause", "attendre", "casque-anti-bruit", "cinema"
+].map(key => "julie:" + key);
+const julieGlyph = value => typeof value === "string" && /^julie:[a-z0-9-]{1,60}$/.test(value);
+
+export async function loadToolPictograms() {
+  const items = await pictogramCatalog().catch(() => []);
+  for (const item of items) if (item.source === "julie") julieGlyphs.set("julie:" + item.key, item);
+}
+
+export const validGlyph = value => glyphs.includes(value) || julieGlyph(value);
 export const validColor = value => typeof value === "string" && /^#[a-f0-9]{6}$/i.test(value);
 export const validDuration = value => Number.isInteger(value) && value >= 1 && value <= 86400;
 export const optionalDuration = value => value === null || validDuration(value);
@@ -176,16 +192,30 @@ export function toolFrame(main, id, help) {
   main.append(h("div", { class: "wrap tool-frame" },
     h("div", { class: "tool-top" }, link("Tous les outils", site("outils.html"), "btn secondary tool-back"), mode),
     h("div", { class: "center stack" }, h("h1", { class: "tool-title" }, tool.title), h("p", { class: "tool-help muted" }, help)),
-    controls));
+    controls, julieGlyphs.size > 0 && attribution(["julie"])));
   return controls;
 }
 
-export const glyph = (value, className = "tool-pic") => h("span", { class: className, "aria-hidden": "true" }, value);
-export const glyphSelect = (name, value) => {
-  const control = select(name, glyphs.map(value => ({ value, label: value })), value);
+export function glyph(value, className = "tool-pic") {
+  const item = julieGlyphs.get(value);
+  if (item) return pictogramImage(item, { className: "glyph-picture " + className });
+  return h("span", { class: className, "aria-hidden": "true" }, julieGlyph(value) ? "❔" : value);
+}
+
+export function glyphSelect(name, value) {
+  const control = select(name, glyphs.map(value => ({ value, label: value })));
+  if (julieGlyphs.size) {
+    const keys = new Set([...everydayGlyphs, value]);
+    const items = [...keys].filter(key => julieGlyphs.has(key)).map(key => [key, julieGlyphs.get(key)])
+      .sort(([, a], [, b]) => a.label.localeCompare(b.label, "fr"));
+    control.append(h("optgroup", { label: "Pictogrammes de Julie" },
+      items.map(([key, item]) => h("option", { value: key }, item.label + " · " + item.category))));
+  }
+  if (julieGlyph(value) && !julieGlyphs.has(value)) control.append(h("option", { value }, "Pictogramme enregistré"));
+  control.value = value;
   control.name = "icon";
   return control;
-};
+}
 export const durationInput = (value, required = false) =>
   textInput(value ?? "", { name: "duration", type: "number", inputmode: "numeric", min: 1, max: 86400, required });
 export const labelInput = (value, name = "label") => textInput(value, { name, maxlength: 90, required: true });

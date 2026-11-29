@@ -86,3 +86,10 @@
   .visual-print .visual-credit { break-inside: avoid; color: #192e27; font-size: 9pt; }
   .visual-print a { color: #192e27; }
 }
+
+.pictogram-downloads { grid-template-columns: repeat(auto-fill, minmax(min(100%, 10rem), 1fr)); }
+.pictogram-tile { grid-template-rows: auto 1fr auto; justify-items: center; text-align: center; gap: .8rem; }
+.pictogram-tile h2 { font-family: var(--sans); font-weight: 750; font-size: 1rem; line-height: 1.35; letter-spacing: normal; }
+.pictogram-actions { width: 100%; gap: .4rem; }
+.pictogram-actions .btn { min-height: 2.65rem; font-size: .87rem; }
+.visual-credits:empty { display: none; }

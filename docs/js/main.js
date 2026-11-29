@@ -3,11 +3,14 @@ import { shell, fallback, homepage, associationPage, contactPage, toolsPage, leg
 import { newsPage, articlePage } from "./news.js";
 import { agendaPage } from "./agenda.js";
 import { resourcesPage } from "./resources.js";
+import { pressPage } from "./press.js";
+import { loadToolPictograms } from "./toolkit.js";
 
 const routes = {
   index: homepage, association: associationPage, contact: contactPage, outils: toolsPage,
   mentions: legalPage, confidentialite: privacyPage, actualites: newsPage, article: articlePage,
-  agenda: agendaPage, ressources: resourcesPage,
+  agenda: agendaPage, ressources: resourcesPage, presse: pressPage,
+  pictogrammes: async main => (await import("./download-pictograms.js")).downloadPictograms(main),
   admin: async main => (await import("./admin.js")).adminPage(main),
   timer: async main => (await import("../tools/timer/app.js")).render(main),
   routines: async main => (await import("../tools/routines/app.js")).render(main),
@@ -24,6 +27,7 @@ const main = document.querySelector("main");
 const config = await data("config").then(value => ({ ...fallback, ...value })).catch(() => fallback);
 shell(current, config);
 try {
+  if (["timer", "routines", "now-next", "emotions"].includes(current)) await loadToolPictograms();
   await routes[current](main, config);
 } catch (error) {
   console.error(error);

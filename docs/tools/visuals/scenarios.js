@@ -1,9 +1,10 @@
 import { h, link, button, data, site, status, confirmation, announce } from "../../js/dom.js";
 import { toolFrame, makeId, loadState, saveState } from "../../js/toolkit.js";
 import { visualDocument, outputControls } from "./document.js";
+import { pictogramCatalog } from "../../js/pictograms.js";
 import "./model.js";
 
-const scenarios = [
+const examples = [
   { title: "Aller chez le médecin", help: "Les étapes du rendez-vous peuvent varier. Un adulte peut te dire ce qui est prévu.",
     steps: [
       ["medecin", "Je vais au rendez-vous avec un adulte."],
@@ -21,6 +22,14 @@ const scenarios = [
       ["pique-nique", "Je mange mon pique-nique si c’est prévu."],
       ["aide", "Je peux demander de l’aide ou une pause à un adulte."], ["ecole", "Je reviens à l’école avec mon groupe."]
     ] },
+  { title: "Aller au Ciné Relax", help: "Les pictogrammes peuvent t’aider à demander une pause ou à montrer ce que tu ressens.",
+    steps: [
+      ["cinema", "J’arrive au cinéma."], ["tickets", "Je présente mon ticket."],
+      ["salle-cinema", "J’entre dans la salle."], ["sieges", "Je choisis une place ou je rejoins la mienne."],
+      ["lumiere-eteinte", "La lumière baisse quand le film commence."],
+      ["casque-anti-bruit", "Je peux mettre mon casque si j’en ai besoin."],
+      ["pause", "Je peux demander une pause."]
+    ] },
   { title: "Prendre le bus", help: "Un adulte peut t’aider à repérer ton arrêt si tu en as besoin.",
     steps: [
       ["attendre", "J’attends le bus à l’arrêt."], ["bus", "Quand le bus arrive, je le laisse s’arrêter, puis je monte."],
@@ -30,7 +39,9 @@ const scenarios = [
 ];
 
 export async function renderScenarios(main) {
-  const pictograms = new Map((await data("pictograms")).map(item => [item.key, item]));
+  const [entries, julie] = await Promise.all([pictogramCatalog(), data("scenarios-julie")]);
+  const pictograms = new Map(entries.map(item => [item.key, item]));
+  const scenarios = [...examples, ...julie];
   const frame = toolFrame(main, "scenarios", "Choisis une situation à découvrir étape par étape.");
   const preview = h("div", { class: "visual-print-area stack" });
   const help = h("p", { class: "muted screen-only" });

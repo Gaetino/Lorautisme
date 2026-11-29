@@ -5,17 +5,17 @@ const routine = (id, label, steps) => ({ id, label, steps: steps.map(step) });
 
 const initialRoutines = [
   routine("matin", "Routine du matin", [
-    ["Me lever", "☀️"], ["Prendre mon petit-déjeuner", "🥣", 900], ["Me brosser les dents", "🪥", 120],
+    ["Me lever", "☀️"], ["Prendre mon petit-déjeuner", "🥣", 900], ["Me brosser les dents", "julie:dents", 120],
     ["M’habiller", "👕", 600], ["Préparer mon cartable", "🎒", 300], ["Partir à l’école", "🏫"]
   ]),
   routine("soir", "Routine du soir", [
-    ["Mettre mon pyjama", "👕", 300], ["Me brosser les dents", "🪥", 120], ["Lire une histoire", "📚", 600], ["Me coucher", "🌙"]
+    ["Mettre mon pyjama", "👕", 300], ["Me brosser les dents", "julie:dents", 120], ["Lire une histoire", "📚", 600], ["Me coucher", "julie:la-maison-lit"]
   ]),
   routine("ecole", "Préparation pour l’école", [
     ["Vérifier mon cartable", "🎒", 300], ["Prendre mon goûter", "🍎", 120], ["Mettre mes chaussures", "👟", 180], ["Partir à l’école", "🏫"]
   ]),
   routine("retour", "Retour de l’école", [
-    ["Poser mon cartable", "🎒"], ["Goûter", "🍎", 900], ["Faire une pause", "🌿", 300]
+    ["Poser mon cartable", "🎒"], ["Goûter", "🍎", 900], ["Faire une pause", "julie:pause", 300]
   ])
 ];
 

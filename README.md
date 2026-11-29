@@ -21,6 +21,8 @@ Ouvrez respectivement [http://127.0.0.1:8000/](http://127.0.0.1:8000/) ou [http:
 | Actualités | `docs/data/news.json` |
 | Agenda | `docs/data/events.json` |
 | Ressources | `docs/data/resources.json` |
+| Revue de presse | `docs/data/press.json` |
+| Pictogrammes et scénarios de Julie | `docs/data/pictogram-catalog.json`, `docs/data/scenarios-julie.json` |
 | Couleurs, polices et espacements généraux | `docs/css/main.css`, variables sous `:root` |
 | Palettes des cartes et des rubriques | Classes `.tone-…` dans `docs/css/components.css` |
 | Mise en forme des outils et grands boutons | `docs/css/tools.css` |
@@ -46,13 +48,13 @@ Visitez le site en HTTPS ou sur l’adresse locale ci-dessus. Sur un navigateur 
 
 Dans **Mes routines → Régler les minuteurs des routines**, indiquez des minutes et des secondes pour chaque action. Les champs vides ou à zéro laissent l’étape sans minuteur. Les durées de départ sont modifiables. Un bip doux signale la fin du décompte, et vous pouvez le désactiver ici ou couper tous les sons depuis l’espace outils.
 
-Dans **Créer sa frise de pictogrammes**, recherchez des pictogrammes et composez une suite à réordonner ou à légender. **Mon planning visuel** permet de placer des activités dans quatre moments de la journée avec une heure facultative. **Scénarios sociaux** propose des exemples à lire, à imprimer ou à copier dans la frise pour les adapter. Pour ces trois outils, **Imprimer / Enregistrer en PDF** ouvre la boîte de dialogue du navigateur. Le bouton **Télécharger le PNG** crée directement une image. Les 38 pictogrammes sont disponibles hors connexion après le premier chargement.
+Dans **Créer sa frise de pictogrammes**, recherchez des pictogrammes et composez une suite à réordonner ou à légender. **Mon planning visuel** permet de placer des activités dans quatre moments de la journée avec une heure facultative. **Scénarios sociaux** propose des exemples à lire, à imprimer ou à copier dans la frise pour les adapter. Pour ces trois outils, **Imprimer / Enregistrer en PDF** ouvre la boîte de dialogue du navigateur. Le bouton **Télécharger le PNG** crée directement une image. Les pictogrammes sont disponibles hors connexion après le premier chargement. La page **Pictogrammes à télécharger** fournit chaque dessin de Julie en PNG, avec sa version noir et blanc quand elle est disponible.
 
 Les préférences sont propres au navigateur et à l’appareil. Dans **Espace outils → Réglages et données locales**, vous pouvez couper tous les sons, exporter, importer ou effacer les réglages. Un export peut contenir les images ajoutées aux routines. Il n’y a ni compte, ni historique de sélection des émotions.
 
 ### Mettre à jour le cache
 
-À chaque livraison de code, remplacez `v4` (ou la version en cours) dans `cacheName` de `docs/sw.js`. Ajoutez à la liste `paths` les fichiers indispensables hors connexion et retirez les chemins supprimés. Le navigateur installe la nouvelle version lorsque les fichiers sont disponibles. Il l’active après la fermeture des anciens onglets ou des fenêtres de l’application. Les fichiers JSON sont consultés sur le réseau en priorité et servis depuis le cache hors connexion.
+À chaque livraison de code, remplacez `v5` (ou la version en cours) dans `cacheName` de `docs/sw.js`. Ajoutez à la liste `paths` les fichiers indispensables hors connexion et retirez les chemins supprimés. Le navigateur installe la nouvelle version lorsque les fichiers sont disponibles. Il l’active après la fermeture des anciens onglets ou des fenêtres de l’application. Les fichiers JSON sont consultés sur le réseau en priorité et servis depuis le cache hors connexion.
 
 ## Déployer sur GitHub Pages
 
@@ -67,16 +69,10 @@ Le site est fourni en local. La direction de publication reste à compléter et 
 
 - Logo et affiche de l’apéro échange fournis par Lor’Autisme. Le site reprend l’emblème comme marque de navigation et icône d’application. Le visuel Ciné Relax a servi à transcrire l’événement. L’affiche du film et le diaporama original restent dans le dossier source.
 - Les fiches PDF utilisent du texte créé pour le projet. La fiche pour le collège adapte le support de sensibilisation fourni par Lor’Autisme. Diffusion de ces documents par l’association après validation.
-- L’illustration `docs/assets/images/familles-au-jardin.webp` a été créée avec ImageGen intégré.
+- La photo d’accueil « Planning créative autour de la table 18.png » a été fournie par Lor’Autisme. La version WebP se trouve dans `docs/assets/images/atelier-creatif.webp`.
 
-<details>
-<summary>Prompt de l’illustration</summary>
-
-> Landscape editorial hero illustration for French family-support association Lor’Autisme. Contemporary hand-painted gouache on softly textured paper, sophisticated magazine illustration, generous calm areas, sage green foliage, soft blue and warm butter yellow accents, muted warm ochre and cream. In a sunlit neighborhood garden at a wooden table, a small multigenerational group of adults and children are calmly spending time together; one child quietly draws and a nearby adult and another child look at the drawing with gentle interest, with natural distinct poses, diverse skin tones and understated European everyday clothing. Relaxed atmosphere without forced eye contact. Main group in central and lower part, lush but simple foliage and a soft sky in upper area, enough edge space to crop into an arched rounded frame. No lettering, no logos, no puzzle pieces, no badges, no text. Wide 4:3 visual.
-
-</details>
-
-- Les pictogrammes des trois supports visuels sont de Sergio Palao pour ARASAAC. Le titulaire est le Gobierno de Aragón. Les PNG locaux, les scénarios qui les intègrent et les supports exportés sont sous licence CC BY-NC-SA 4.0. Les exports imprimés ou en PNG incluent le crédit. Le catalogue est dans `docs/data/pictograms.json`. [Catalogue ARASAAC](https://arasaac.org/pictograms/search) · [Conditions d’utilisation](https://arasaac.org/terms-of-use) · [Licence CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+- Les pictogrammes de Julie (Studyavecjulie) ont été réalisés avec Lor’Autisme. Les PNG individuels se trouvent dans `pictos/decoupes/` sur le poste de travail. Le site sert ces PNG par thème depuis `docs/assets/pictograms/julie/`. Les champs `file`, `blackAndWhite` et `pack` du catalogue identifient les dessins et leurs variantes. Le fichier `CREDITS.txt` liste les planches utilisées. [Album public de Julie](https://www.facebook.com/media/set/?vanity&set=a.122233561154567310)
+- Les pictogrammes complémentaires sont de Sergio Palao pour ARASAAC. Le titulaire est le Gobierno de Aragón. Les PNG ARASAAC et les supports qui les intègrent sont sous licence CC BY-NC-SA 4.0. Les exports imprimés ou en PNG incluent le crédit. Le catalogue est dans `docs/data/pictogram-catalog.json`. [Catalogue ARASAAC](https://arasaac.org/pictograms/search) · [Conditions d’utilisation](https://arasaac.org/terms-of-use) · [Licence CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 - Les pictogrammes Unicode des autres outils et les polices sont rendus avec les ressources système de l’appareil. Les pictogrammes ARASAAC sont servis par le site, depuis `docs/assets/pictograms/arasaac/`.
 - La fiche de l’association a servi à vérifier la date de création et le siège. Les annonces de l’association ont servi à vérifier les liens d’adhésion et de bénévolat. [Annuaire des Entreprises](https://annuaire-entreprises.data.gouv.fr/entreprise/lor-autisme-104945407), [JeVeuxAider.gouv.fr](https://www.jeveuxaider.gouv.fr/organisations/38685-lorautisme), [HelloAsso](https://www.helloasso.com/associations/lor-autisme/adhesions/adhesion)
 

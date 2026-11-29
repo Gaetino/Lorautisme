@@ -1,0 +1,30 @@
+[
+  {
+    "title": "Les outils de Julie dans un reportage",
+    "media": "Partagé par Lor’Autisme sur Facebook",
+    "kind": "Reportage",
+    "date": "2026-11-22",
+    "description": "Une vidéo met en lumière le travail de Studyavecjulie avec l’association pour créer des supports visuels destinés aux familles.",
+    "url": "https://www.facebook.com/profile.php?id=61576500195514",
+    "cta": "Voir la page Facebook de Lor’Autisme"
+  },
+  {
+    "title": "Une première séance Ciné-Relax à Saint-Julien-lès-Metz",
+    "media": "Inspire Metz · Office de tourisme",
+    "kind": "Agenda culturel",
+    "date": "2026-11-15",
+    "description": "L’office de tourisme présente la séance inclusive autour du documentaire Ma toute petite école et les aménagements prévus pour le public.",
+    "url": "https://www.tourisme-metz.com/fr/details/838175554-cine-relax-inclusif",
+    "cta": "Consulter l’annonce"
+  },
+  {
+    "title": "Lor’Autisme dans l’Agenda Seniors de Metz",
+    "media": "Ville de Metz",
+    "kind": "Presse municipale",
+    "date": "2026-11-01",
+    "dateLabel": "Novembre–décembre 2026",
+    "description": "Le magazine municipal présente l’association, ses rencontres et ses actions de sensibilisation à l’autisme.",
+    "url": "https://metz.fr/fichiers/2026/10/22/AgendaSeniors_2026_165x230_nov_dec_BDef.pdf#page=35",
+    "cta": "Lire l’Agenda Seniors"
+  }
+]

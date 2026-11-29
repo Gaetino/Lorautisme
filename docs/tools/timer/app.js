@@ -76,7 +76,7 @@ export function render(main) {
   }
   function drawEditors(openId) {
     editor.replaceChildren(h("h3", {}, "Activités enregistrées"),
-      ...settings.activities.map(item => h("details", { open: item.id === openId }, h("summary", {}, item.icon + " " + item.label), activityForm(item))),
+      ...settings.activities.map(item => h("details", { open: item.id === openId }, h("summary", {}, glyph(item.icon, "summary-glyph"), " " + item.label), activityForm(item))),
       h("details", {}, h("summary", {}, "Nouvelle activité"), activityForm()));
   }
   const settingsForm = editorForm(values => {

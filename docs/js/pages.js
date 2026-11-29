@@ -3,11 +3,12 @@ import { sortedEvents, isPast, eventCard } from "./agenda.js";
 import { sortedNews, newsCard } from "./news.js";
 import { tools, toolPath } from "./registry.js";
 import { settingsPanel } from "./toolkit.js";
+import { pressCard, sortedPress } from "./press.js";
 
 export const fallback = {
   name: "Lor’Autisme", logo: "assets/images/logo.webp",
   description: "Soutenir les enfants autistes et leurs familles à Metz et dans sa métropole.",
-  tagline: "Des familles pour des familles", contact: {}, socials: [], links: {}, legal: {}
+  tagline: "Parce que personne ne devrait être seul face à l'autisme", contact: {}, socials: [], links: {}, legal: {}
 };
 
 export function contactLinks(config) {
@@ -22,7 +23,7 @@ export function contactLinks(config) {
 const navItems = [
   ["index", "Accueil", "tone-blue"], ["association", "L’association", "tone-green"],
   ["actualites", "Actualités", "tone-cream"], ["agenda", "Agenda", "tone-blue"],
-  ["ressources", "Ressources", "tone-aqua"], ["contact", "Contact", "tone-rose"],
+  ["ressources", "Ressources", "tone-aqua"], ["presse", "Revue de presse", "tone-rose"], ["contact", "Contact", "tone-green"],
   ["outils", "Espace outils", "tone-lavender"]
 ];
 
@@ -31,7 +32,8 @@ export function shell(page, config) {
   const brand = () => link([h("img", { src: logo, alt: "", width: 46, height: 46 }),
     h("span", {}, config.name)], site(), "brand");
   const tool = tools.find(item => item.id === (page === "routines-settings" ? "routines" : page));
-  const current = tool ? "outils" : page === "article" ? "actualites" : page;
+  const related = { article: "actualites", pictogrammes: "ressources" };
+  const current = tool ? "outils" : related[page] || page;
   const tone = tool?.tone || navItems.find(([id]) => id === current)?.[2];
   if (tone) document.body.classList.add(tone);
   const menu = h("nav", { id: "site-nav", class: "nav", "aria-label": "Navigation principale" },
@@ -56,9 +58,19 @@ export function shell(page, config) {
     h("div", { class: "stack", style: "gap:.1rem" },
       config.contact.city && h("span", {}, config.contact.city),
       email && link(config.contact.email, email), phone && link(config.contact.phone, phone)),
+    h("nav", { class: "stack", "aria-label": "Ressources et réseaux sociaux", style: "gap:.1rem" },
+      link("Pictogrammes à télécharger", site("pictogrammes.html")),
+      ...socialLinks(config)),
     h("nav", { class: "stack", "aria-label": "Informations du site", style: "gap:.1rem" },
       link("Confidentialité", site("confidentialite.html")), link("Mentions légales", site("mentions.html")),
       link("Administration locale", site("admin.html")))));
+}
+
+function socialLinks(config, variant) {
+  return config.socials.map(item => {
+    const url = safeURL(item.url);
+    return url && link(item.label, url, variant);
+  });
 }
 
 const missions = [
@@ -86,13 +98,15 @@ export function homepage(main, config) {
   main.append(h("section", { class: "hero" }, h("div", { class: "wrap hero-inner" },
     h("div", { class: "hero-copy stack" },
       h("p", { class: "kicker" }, config.name + " · Metz et sa métropole"),
-      h("h1", {}, config.tagline === fallback.tagline ? ["Des familles ", h("em", {}, "pour des familles")] : config.tagline),
+      h("h1", {}, config.tagline === fallback.tagline
+        ? ["Parce que personne ne devrait être seul ", h("em", {}, "face à l'autisme")] : config.tagline),
       h("p", { class: "lead" }, config.description + " Des rencontres et des ressources pour avancer ensemble, chacun à son rythme."),
       h("div", { class: "cluster" },
         link("Découvrir l’association", site("association.html"), "btn"),
         link("Accéder aux outils", site("outils.html"), "btn secondary"))),
-    h("figure", { class: "hero-image" }, h("img", { src: site("assets/images/familles-au-jardin.webp"), alt: "",
-      width: 1200, height: 900, fetchpriority: "high" })))),
+    h("figure", { class: "hero-image" }, h("img", { src: site("assets/images/atelier-creatif.webp"),
+      alt: "Enfants et adultes autour d’une table, avec des dessins et des pictogrammes",
+      width: 1247, height: 1261, fetchpriority: "high" })))),
     section("Ce que nous faisons", h("div", { class: "grid grid-3" }, missions.map(args => card(...args)))),
     section("Prochains rendez-vous", dataSection("events",
       items => sortedEvents(items).filter(item => !isPast(item)).slice(0, 3),
@@ -101,9 +115,13 @@ export function homepage(main, config) {
     section("Dernières actualités", dataSection("news", items => sortedNews(items).slice(0, 3),
       newsCard, "Aucune actualité pour le moment.", "grid grid-3"),
     { action: link("Toutes les actualités", site("actualites.html"), "btn secondary") }),
+    section("Revue de presse", dataSection("press", items => sortedPress(items).slice(0, 3),
+      pressCard, "Les publications seront ajoutées ici.", "grid grid-3"),
+    { tone: "tone-rose", action: link("Voir la revue de presse", site("presse.html"), "btn secondary") }),
     section("Des outils pour le quotidien", toolCards(), {
       tone: "tone-lavender", description: "Se repérer dans le temps, suivre une routine ou exprimer un besoin.",
-      action: link("Ouvrir l’espace outils", site("outils.html"), "btn secondary")
+      action: h("div", { class: "cluster" }, link("Ouvrir l’espace outils", site("outils.html"), "btn"),
+        link("Télécharger des pictogrammes", site("pictogrammes.html"), "btn secondary"))
     }),
     section("Parlons ensemble", h("p", { class: "muted" },
       "Écrivez-nous pour poser une question, proposer une activité ou rejoindre l’association."),
@@ -152,16 +170,13 @@ export function contactPage(main, config) {
         h("p", {}, "Siège de l’association"),
         h("p", { class: "muted" }, contact.address || contact.city || "Coordonnées à compléter."),
         map && h("div", {}, link("Voir le siège sur la carte", map, "btn secondary")),
-        h("div", { class: "cluster" }, config.socials.map(item => {
-          const url = safeURL(item.url);
-          return url && link(item.label, url, "btn secondary");
-        })))));
+        h("div", { class: "cluster" }, socialLinks(config, "btn secondary")))));
 }
 
 export function toolsPage(main) {
   main.append(intro("Les outils", "Choisis un outil pour t’aider dans ta journée."),
     h("section", { class: "section wrap stack", "aria-label": "Choisir un outil" },
-      toolCards(), settingsPanel(),
+      toolCards(), h("div", {}, link("Pictogrammes de Julie à télécharger", site("pictogrammes.html"), "btn secondary")), settingsPanel(),
       h("p", { class: "small muted" }, "Ces outils servent de repères au quotidien. Ils peuvent être adaptés à l’enfant et n’ont pas de visée thérapeutique.")));
 }
 
@@ -187,8 +202,9 @@ export function legalPage(main, config) {
       h("p", {}, legal.publicationDirector ? "Direction de la publication · " + legal.publicationDirector : "Direction de la publication à compléter par l’association."),
       contactLinks(config).email && link(contact.email, contactLinks(config).email),
       h("h2", {}, "Hébergement"), h("p", {}, legal.host || "Informations à compléter."),
-      h("h2", {}, "Crédits"), h("p", {}, "Logo et affiche de l’apéro échange fournis par Lor’Autisme. Illustration d’accueil générée avec ImageGen. Les anciens outils utilisent des symboles affichés par le système de l’appareil."),
-      h("p", {}, "Les pictogrammes des supports visuels sont de Sergio Palao pour ", link("ARASAAC", "https://arasaac.org/"),
+      h("h2", {}, "Crédits"), h("p", {}, "Logo et affiche de l’apéro échange fournis par Lor’Autisme. Photo d’accueil fournie par l’association."),
+      h("p", {}, "Pictogrammes de Julie (Studyavecjulie) en collaboration avec Lor’Autisme. ", link("Voir les pictogrammes de Julie", site("pictogrammes.html")), "."),
+      h("p", {}, "Certains pictogrammes complémentaires sont de Sergio Palao pour ", link("ARASAAC", "https://arasaac.org/"),
         " · Gobierno de Aragón · ", link("CC BY-NC-SA 4.0", "https://creativecommons.org/licenses/by-nc-sa/4.0/"), "."),
       h("p", {}, "Les articles d’exemple et les événements fictifs portent la mention Démonstration.")));
 }
